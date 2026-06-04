@@ -16,6 +16,7 @@ def query_images(encoder: encoders.EncoderSigLIP2, query_text: str, collection =
     images = []
     for result in results:
         filename = result["metadata"]["filename"]
+        print(filename)
         images.append(Image.open(filename))
 
     fig, axs = plt.subplots(1, 4, figsize=(15, 40))
@@ -52,21 +53,28 @@ def main(model_path: str, device: str):
 
         collection.save()
 
-    query_images(encoder, "фото крокодила в шляпе",
-                 collection)
-    query_images(encoder, "a photo of a crocodile in a hat", collection)
-    query_images(encoder, "очень старое фото карусели",
-                 collection)
-    query_images(encoder, "a very old photo of a carousel",
-                 collection)
-    query_images(encoder, "очень старое фото карусели, люди в мексиканских шляпах на переднем плане",
-                 collection)
-    query_images(encoder, "a very old photo of a carousel, people in mexican hats standing in the foreground",
-                 collection)
+    while True:
+        query = input("query: ")
+        if query == "-":
+            break
+
+        query_images(encoder, query, collection)
+
+    # query_images(encoder, "фото крокодила в шляпе",
+    #              collection)
+    # query_images(encoder, "a photo of a crocodile in a hat", collection)
+    # query_images(encoder, "очень старое фото карусели",
+    #              collection)
+    # query_images(encoder, "a very old photo of a carousel",
+    #              collection)
+    # query_images(encoder, "очень старое фото карусели, люди в мексиканских шляпах на переднем плане",
+    #              collection)
+    # query_images(encoder, "a very old photo of a carousel, people in mexican hats standing in the foreground",
+    #              collection)
 
 
 if __name__ == "__main__":
     # device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     device = 'cpu'
 
-    main(model_path="local-dir:./checkpoints/best", device=device)
+    main(model_path="local-dir:./checkpoints/orig", device=device)

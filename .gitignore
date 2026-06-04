@@ -1,0 +1,17 @@
+.idea
+.ipynb_checkpoints
+.venv
+__pycache__
+cache
+checkpoints
+coco-captions
+eval_manual
+logs
+med
+val2014
+dataset_coco.json
+dataset_flickr8k.json
+dataset_flickr30k.json
+normalized_train.csv
+normalized_train_med.csv
+vector_db.pkl

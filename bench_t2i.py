@@ -176,7 +176,8 @@ if __name__ == "__main__":
         d = json.load(f)
 
     # bench_binary("local-dir:./checkpoints/orig", images_and_texts_med, prepare_maps, device)
-    bench_binary("ViT-B-16-SigLIP-512", images_and_texts2014, prepare_maps, device)
+    # bench_binary("ViT-B-16-SigLIP-512", images_and_texts2014, prepare_maps, device)
+    bench_checkpoints([i for i in range(1, 14)], "./checkpoints", images_and_texts_med, prepare_maps, device)
     # "ViT-B-16-SigLIP-256" {1: 0.48704, 2: 0.59844, 5: 0.73008, 10: 0.8118}
     # "ViT-B-16-SigLIP-384" {1: 0.50128, 2: 0.6112, 5: 0.741, 10: 0.82368}
     # "ViT-B-16-SigLIP-512" {1: 0.5106, 2: 0.62168, 5: 0.74636, 10: 0.82848}
